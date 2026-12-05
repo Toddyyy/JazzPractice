@@ -2095,22 +2095,15 @@ html&gt;body{padding:0}&lt;/style&gt;
       --border: #98a5b1;
     }
     #seventh-chord-positions { display: grid; gap: calc(var(--font-size-base) * .8); }
-    #seventh-chord-positions .positions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 154px), 1fr)); gap: calc(var(--font-size-base) * .6); }
-    #seventh-chord-positions figure { margin: 0; text-align: center; }
-    #seventh-chord-positions .neck { display: block; margin: 0 auto; width: 100%; max-width: 232px; height: auto; }
+    #seventh-chord-positions .positions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 172px), 1fr)); gap: var(--font-size-base); }
+    #seventh-chord-positions figure { margin: 0; min-width: 0; }
+    #seventh-chord-positions figcaption { margin-bottom: .4em; text-align: center; font-weight: 500; }
+    #seventh-chord-positions .neck { display: block; width: 100%; height: 186px; }
     #seventh-chord-positions .wire { stroke: color-mix(in srgb, var(--foreground) 54%, var(--background)); }
     #seventh-chord-positions .ink { fill: var(--foreground); }
-    #seventh-chord-positions .finger { fill: var(--primary); }
-    #seventh-chord-positions .barre { stroke: var(--primary); stroke-width: 9; stroke-linecap: round; }
-    #seventh-chord-positions .digit { fill: var(--primary-foreground); }
-    #seventh-chord-positions .practice { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; gap: clamp(16px, 3vw, 48px); }
-    #seventh-chord-positions .arp-map { min-width: 0; }
-    @media (max-width: 700px) { #seventh-chord-positions .practice { grid-template-columns: minmax(0, 1fr); } }
-    #seventh-chord-positions .arp-neck { display: block; width: 100%; height: 216px; }
-    #seventh-chord-positions .arp-note { fill: var(--background); stroke: var(--foreground); }
-    #seventh-chord-positions .chord-ring { fill: none; stroke: var(--foreground); }
-    #seventh-chord-positions .exercise { display: grid; gap: calc(var(--font-size-base) * .5); max-width: 100%; }
-    #seventh-chord-positions .exercise td, #seventh-chord-positions .exercise th { text-align: center; }
+    #seventh-chord-positions .scale-degree { fill: var(--foreground); stroke: var(--background); stroke-width: 4px; paint-order: stroke; stroke-linejoin: round; }
+    #seventh-chord-positions .voicing circle { fill: var(--primary); }
+    #seventh-chord-positions .voicing text { fill: var(--primary-foreground); }
     #seventh-chord-positions .full-map { display: grid; gap: var(--font-size-base); }
     #seventh-chord-positions .full-board { width: 100%; table-layout: fixed; border-collapse: collapse; }
     #seventh-chord-positions .full-board th { padding: 0 0 .35em; font-weight: 500; text-align: center; }
@@ -2122,8 +2115,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     }
     #seventh-chord-positions .full-board td[data-fret=&quot;0&quot;] { border-inline-end: 3px solid var(--muted-foreground); background: none; }
     #seventh-chord-positions .pitch { display: inline-grid; place-items: center; width: 1.85em; height: 1.85em; box-sizing: border-box; border-radius: 50%; background: var(--background); }
-    #seventh-chord-positions .pitch.chord-tone { border: 1px solid var(--foreground); }
-    #seventh-chord-positions .pitch.tonic { background: var(--primary); color: var(--primary-foreground); }
+    #seventh-chord-positions .pitch.chord-tone { background: var(--primary); color: var(--primary-foreground); }
   &lt;/style&gt;
   &lt;div class=&quot;viz-controls&quot; role=&quot;group&quot; aria-label=&quot;和弦种类&quot;&gt;
     &lt;button type=&quot;button&quot; class=&quot;btn&quot; data-key=&quot;maj7&quot; aria-pressed=&quot;true&quot;&gt;大七 Cmaj7&lt;/button&gt;
@@ -2133,18 +2125,8 @@ html&gt;body{padding:0}&lt;/style&gt;
     &lt;button type=&quot;button&quot; class=&quot;btn&quot; data-key=&quot;dim7&quot; aria-pressed=&quot;false&quot;&gt;减七 Cdim7&lt;/button&gt;
   &lt;/div&gt;
   &lt;div aria-live=&quot;polite&quot; class=&quot;quality&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;text-small&quot;&gt;数字表示琶音的音级，1 是根音 C。每张图中，蓝色实心圆标出一起弹响的和弦位置。上方是 1 弦，下方是 6 弦，0 品是空弦。&lt;/div&gt;
   &lt;div class=&quot;positions&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;text-small&quot;&gt;图中上方是 1 弦，下方是 6 弦，品数向右递增。图下的指法简记按 6 → 1 弦读。○ 空弦，× 不弹。1 食指、2 中指、3 无名指、4 小指，连线表示横按。&lt;/div&gt;
-  &lt;hr&gt;
-  &lt;h3 id=&quot;arp-title&quot; aria-live=&quot;polite&quot;&gt;&lt;/h3&gt;
-  &lt;div class=&quot;practice&quot; id=&quot;arp-practice&quot; aria-labelledby=&quot;arp-title&quot;&gt;
-    &lt;div class=&quot;arp-map&quot;&gt;&lt;/div&gt;
-    &lt;div class=&quot;exercise&quot;&gt;
-      &lt;h3&gt;从根音上行一个八度&lt;/h3&gt;
-      &lt;div class=&quot;arp-route&quot;&gt;&lt;/div&gt;
-      &lt;div class=&quot;text-small&quot;&gt;指板上的数字是音级，实心 1 是根音 C。&lt;br&gt;带外圈的音属于上方选中的和弦指法。&lt;/div&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
   &lt;hr&gt;
   &lt;h3&gt;0–15 品全指板音名&lt;/h3&gt;
   &lt;div class=&quot;full-map&quot;&gt;&lt;/div&gt;
@@ -2157,51 +2139,51 @@ html&gt;body{padding:0}&lt;/style&gt;
     maj7: {
       name: 'Cmaj7', tones: ['C', 'E', 'G', 'B'], intervals: [0, 4, 7, 11],
       shapes: [
-        [[-1,3,2,0,0,0], '032000'],
-        [[-1,3,5,4,5,-1], '013240'],
-        [[-1,-1,5,5,5,7], '001114'],
-        [[8,-1,9,9,8,-1], '203410'],
-        [[-1,-1,10,12,12,12], '001333']
+        [-1,3,2,0,0,0],
+        [-1,3,5,4,5,-1],
+        [-1,-1,5,5,5,7],
+        [8,-1,9,9,8,-1],
+        [-1,-1,10,12,12,12]
       ]
     },
     m7: {
       name: 'Cm7', tones: ['C', 'E♭', 'G', 'B♭'], intervals: [0, 3, 7, 10],
       shapes: [
-        [[-1,-1,1,3,1,3], '001314'],
-        [[-1,3,5,3,4,-1], '013120'],
-        [[-1,-1,5,5,4,6], '002314'],
-        [[8,-1,8,8,8,-1], '201110'],
-        [[-1,-1,10,12,11,11], '001423']
+        [-1,-1,1,3,1,3],
+        [-1,3,5,3,4,-1],
+        [-1,-1,5,5,4,6],
+        [8,-1,8,8,8,-1],
+        [-1,-1,10,12,11,11]
       ]
     },
     '7': {
       name: 'C7', tones: ['C', 'E', 'G', 'B♭'], intervals: [0, 4, 7, 10],
       shapes: [
-        [[-1,-1,2,3,1,3], '002314'],
-        [[-1,3,5,3,5,-1], '013140'],
-        [[-1,-1,5,5,5,6], '001112'],
-        [[8,-1,8,9,8,-1], '201310'],
-        [[-1,-1,10,12,11,12], '001324']
+        [-1,-1,2,3,1,3],
+        [-1,3,5,3,5,-1],
+        [-1,-1,5,5,5,6],
+        [8,-1,8,9,8,-1],
+        [-1,-1,10,12,11,12]
       ]
     },
     dim7: {
       name: 'Cdim7', tones: ['C', 'E♭', 'G♭', 'B♭♭'], intervals: [0, 3, 6, 9],
       shapes: [
-        [[-1,-1,1,2,1,2], '001213'],
-        [[-1,3,4,2,4,-1], '023140'],
-        [[-1,-1,4,5,4,5], '001213'],
-        [[8,-1,7,8,7,-1], '201310'],
-        [[-1,-1,10,11,10,11], '001213']
+        [-1,-1,1,2,1,2],
+        [-1,3,4,2,4,-1],
+        [-1,-1,4,5,4,5],
+        [8,-1,7,8,7,-1],
+        [-1,-1,10,11,10,11]
       ]
     },
     m7b5: {
       name: 'Cm7♭5（Cø7）', tones: ['C', 'E♭', 'G♭', 'B♭'], intervals: [0, 3, 6, 10],
       shapes: [
-        [[-1,-1,1,3,1,2], '001312'],
-        [[-1,3,4,3,4,-1], '012130'],
-        [[-1,-1,4,5,4,6], '001214'],
-        [[8,-1,8,8,7,-1], '203410'],
-        [[-1,-1,10,11,11,11], '001333']
+        [-1,-1,1,3,1,2],
+        [-1,3,4,3,4,-1],
+        [-1,-1,4,5,4,6],
+        [8,-1,8,8,7,-1],
+        [-1,-1,10,11,11,11]
       ]
     }
   };
@@ -2209,52 +2191,16 @@ html&gt;body{padding:0}&lt;/style&gt;
   const pitchNames = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B'];
   const degreeNames = {0:'1', 3:'♭3', 4:'3', 6:'♭5', 7:'5', 9:'♭♭7', 10:'♭7', 11:'7'};
   const regions = [
-    {low:0, high:4, rootPitch:48},
-    {low:2, high:6, rootPitch:48},
-    {low:4, high:8, rootPitch:60},
-    {low:7, high:11, rootPitch:48},
-    {low:9, high:13, rootPitch:60}
+    {low:0, high:4},
+    {low:2, high:6},
+    {low:4, high:8},
+    {low:7, high:11},
+    {low:9, high:13}
   ];
   const positions = root.querySelector('.positions');
   const controls = Array.from(root.querySelectorAll('button[data-key]'));
   const narrowBoard = window.matchMedia('(max-width: 620px)');
-  let currentKey, currentPosition;
-  function draw(quality, [frets, fingers], index) {
-    const stopped = frets.filter(fret =&gt; fret &gt; 0);
-    const start = frets.includes(0) ? 1 : Math.min(...stopped);
-    const end = Math.max(...stopped);
-    const x = fret =&gt; 43.5 + 23 * (fret - start);
-    const y = i =&gt; 27 + 19 * (5 - i);
-    const label = frets.includes(0) ? '开放把位' : start === end ? '第 ' + start + ' 品' : start + '–' + end + ' 品';
-    const notes = frets.map((fret, i) =&gt; fret &lt; 0 ? '' : quality.tones[quality.intervals.indexOf((tuning[i] + fret) % 12)]);
-    const notation = frets.map(fret =&gt; fret &lt; 0 ? '×' : fret).join(' ');
-    const activeFingers = fingers.split('');
-    const accessible = label + '，六弦到一弦依次为 ' + frets.map((fret, i) =&gt;
-      fret &lt; 0 ? '不弹' : fret === 0 ? '空弦' : fret + ' 品用 ' + fingers[i] + ' 指'
-    ).join('，');
-    const lines = ['&lt;text class=&quot;ink&quot; x=&quot;8&quot; y=&quot;11&quot;&gt;弦&lt;/text&gt;'];
-    for (let fret = start; fret &lt;= start + 4; fret++) {
-      const boundary = x(fret) - 11.5;
-      lines.push('&lt;line class=&quot;wire&quot; x1=&quot;' + boundary + '&quot; x2=&quot;' + boundary + '&quot; y1=&quot;' + y(5) + '&quot; y2=&quot;' + y(0) + '&quot; stroke-width=&quot;' + (fret === 1 ? 3 : 1) + '&quot;/&gt;');
-      if (fret &lt; start + 4) lines.push('&lt;text class=&quot;ink&quot; x=&quot;' + x(fret) + '&quot; y=&quot;11&quot;&gt;' + fret + '&lt;/text&gt;');
-    }
-    frets.forEach((fret, i) =&gt; {
-      lines.push('&lt;text class=&quot;ink&quot; x=&quot;8&quot; y=&quot;' + y(i) + '&quot;&gt;' + (6 - i) + '&lt;/text&gt;&lt;line class=&quot;wire&quot; x1=&quot;32&quot; x2=&quot;124&quot; y1=&quot;' + y(i) + '&quot; y2=&quot;' + y(i) + '&quot;/&gt;');
-      if (fret &lt;= 0) lines.push('&lt;text class=&quot;ink&quot; x=&quot;21&quot; y=&quot;' + y(i) + '&quot;&gt;' + (fret &lt; 0 ? '×' : '○') + '&lt;/text&gt;');
-      if (fret &gt;= 0) lines.push('&lt;text class=&quot;ink&quot; x=&quot;139&quot; y=&quot;' + y(i) + '&quot;&gt;' + notes[i] + '&lt;/text&gt;');
-    });
-    for (const digit of ['1', '2', '3', '4']) {
-      const first = activeFingers.indexOf(digit);
-      const last = activeFingers.lastIndexOf(digit);
-      if (last &gt; first) lines.push('&lt;line class=&quot;barre&quot; x1=&quot;' + x(frets[first]) + '&quot; x2=&quot;' + x(frets[first]) + '&quot; y1=&quot;' + y(first) + '&quot; y2=&quot;' + y(last) + '&quot;/&gt;');
-    }
-    frets.forEach((fret, i) =&gt; {
-      if (fret &gt; 0) lines.push('&lt;circle class=&quot;finger&quot; cx=&quot;' + x(fret) + '&quot; cy=&quot;' + y(i) + '&quot; r=&quot;8.8&quot;/&gt;&lt;text class=&quot;digit&quot; x=&quot;' + x(fret) + '&quot; y=&quot;' + y(i) + '&quot;&gt;' + fingers[i] + '&lt;/text&gt;');
-    });
-    return '&lt;figure&gt;&lt;figcaption&gt;&lt;button class=&quot;btn&quot; type=&quot;button&quot; data-position=&quot;' + index + '&quot; aria-controls=&quot;arp-practice&quot; aria-label=&quot;查看' + label + '和弦对应的琶音&quot;&gt;' + label + '&lt;/button&gt;&lt;/figcaption&gt;&lt;svg class=&quot;neck text-small tabular-nums&quot; viewBox=&quot;0 0 154 134&quot; role=&quot;img&quot; aria-label=&quot;' + accessible +
-      '&quot; text-anchor=&quot;middle&quot; dominant-baseline=&quot;central&quot;&gt;' + lines.join('') +
-      '&lt;/svg&gt;&lt;div class=&quot;text-small tabular-nums&quot;&gt;' + notation + '&lt;/div&gt;&lt;/figure&gt;';
-  }
+  let currentKey;
   function arpeggioStops(quality, frets, {low, high}) {
     const stops = new Map();
     // At a unison, keep the chord fingering when available, otherwise the lower fret.
@@ -2267,14 +2213,16 @@ html&gt;body{padding:0}&lt;/style&gt;
     }
     return stops;
   }
-  function drawMap(quality, frets, {low, high}, stops) {
+  function drawPosition(quality, frets, region) {
+    const {low, high} = region;
+    const stops = arpeggioStops(quality, frets, region);
     const parts = [], description = [];
     const fretWidth = 90 / (high - low + 1);
     const px = fret =&gt; 9 + fretWidth * (fret - low + 0.5);
-    const py = i =&gt; 38 + 32 * (5 - i);
+    const py = i =&gt; 38 + 26 * (5 - i);
     const firstFret = Math.max(1, low);
     const left = px(firstFret) - fretWidth / 2, right = px(high) + fretWidth / 2;
-    parts.push('&lt;text class=&quot;ink&quot; x=&quot;15&quot; y=&quot;12&quot;&gt;品&lt;/text&gt;');
+    parts.push('&lt;text class=&quot;ink&quot; x=&quot;4%&quot; y=&quot;12&quot;&gt;弦&lt;/text&gt;');
     for (let fret = firstFret; fret &lt;= high + 1; fret++) {
       const boundary = px(fret) - fretWidth / 2;
       parts.push('&lt;line class=&quot;wire&quot; x1=&quot;' + boundary + '%&quot; x2=&quot;' + boundary + '%&quot; y1=&quot;' + py(5) + '&quot; y2=&quot;' + py(0) + '&quot; stroke-width=&quot;' + (fret === 1 ? 3 : 1) + '&quot;/&gt;');
@@ -2284,31 +2232,24 @@ html&gt;body{padding:0}&lt;/style&gt;
     }
     tuning.forEach((_, i) =&gt; {
       const y = py(i), string = 6 - i;
-      parts.push('&lt;text class=&quot;ink&quot; x=&quot;15&quot; y=&quot;' + y + '&quot;&gt;' + string + '弦&lt;/text&gt;&lt;line class=&quot;wire&quot; x1=&quot;' + left + '%&quot; x2=&quot;' + right + '%&quot; y1=&quot;' + y + '&quot; y2=&quot;' + y + '&quot;/&gt;');
+      parts.push('&lt;text class=&quot;ink&quot; x=&quot;4%&quot; y=&quot;' + y + '&quot;&gt;' + string + '&lt;/text&gt;&lt;line class=&quot;wire&quot; x1=&quot;' + left + '%&quot; x2=&quot;' + right + '%&quot; y1=&quot;' + y + '&quot; y2=&quot;' + y + '&quot;/&gt;');
     });
     for (const [pitch, [string, fret]] of stops) {
       const i = 6 - string, interval = pitch % 12;
       const x = px(fret), y = py(i), degree = degreeNames[interval];
-      if (frets[i] === fret) parts.push('&lt;circle class=&quot;chord-ring&quot; cx=&quot;' + x + '%&quot; cy=&quot;' + y + '&quot; r=&quot;15.5&quot;/&gt;');
-      parts.push('&lt;g data-string=&quot;' + string + '&quot; data-fret=&quot;' + fret + '&quot; data-degree=&quot;' + degree + '&quot;&gt;&lt;circle class=&quot;' + (interval === 0 ? 'finger' : 'arp-note') + '&quot; cx=&quot;' + x + '%&quot; cy=&quot;' + y + '&quot; r=&quot;12.5&quot;/&gt;&lt;text class=&quot;' + (interval === 0 ? 'digit' : 'ink') + '&quot; x=&quot;' + x + '%&quot; y=&quot;' + y + '&quot;&gt;' + degree + '&lt;/text&gt;&lt;/g&gt;');
-      description.push(string + '弦' + fret + '品为' + quality.tones[quality.intervals.indexOf(interval)] + (frets[i] === fret ? '（原指法）' : ''));
+      const isChord = frets[i] === fret;
+      parts.push('&lt;g data-string=&quot;' + string + '&quot; data-fret=&quot;' + fret + '&quot; data-degree=&quot;' + degree + '&quot;&gt;');
+      if (isChord) {
+        parts.push('&lt;g class=&quot;voicing&quot;&gt;&lt;circle cx=&quot;' + x + '%&quot; cy=&quot;' + y + '&quot; r=&quot;12.5&quot;/&gt;&lt;text x=&quot;' + x + '%&quot; y=&quot;' + y + '&quot;&gt;' + degree + '&lt;/text&gt;&lt;/g&gt;');
+      } else {
+        parts.push('&lt;text class=&quot;scale-degree&quot; x=&quot;' + x + '%&quot; y=&quot;' + y + '&quot;&gt;' + degree + '&lt;/text&gt;');
+      }
+      parts.push('&lt;/g&gt;');
+      description.push(string + '弦' + fret + '品为' + quality.tones[quality.intervals.indexOf(interval)] + (isChord ? '（和弦位置）' : ''));
     }
-    return '&lt;svg class=&quot;arp-neck tabular-nums&quot; role=&quot;img&quot; aria-label=&quot;' + description.join('，') + '&quot; text-anchor=&quot;middle&quot; dominant-baseline=&quot;central&quot;&gt;' + parts.join('') + '&lt;/svg&gt;';
-  }
-  function selectPosition(index) {
-    currentPosition = Number.isInteger(index) &amp;&amp; regions[index] ? index : 0;
-    const quality = qualities[currentKey], region = regions[currentPosition];
-    positions.querySelectorAll('button').forEach((button, i) =&gt; button.setAttribute('aria-pressed', String(i === currentPosition)));
-    root.querySelector('#arp-title').textContent = quality.name + ' 琶音 · ' + region.low + '–' + region.high + ' 品';
-    const frets = quality.shapes[currentPosition][0];
-    const stops = arpeggioStops(quality, frets, region);
-    root.querySelector('.arp-map').innerHTML = drawMap(quality, frets, region, stops);
-    const steps = [...quality.intervals, 12].map(interval =&gt; stops.get(region.rootPitch + interval));
-    const notes = [...quality.tones, 'C'];
-    const row = (name, values) =&gt; '&lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;' + name + '&lt;/th&gt;' + values.map(v =&gt; '&lt;td&gt;' + v + '&lt;/td&gt;').join('') + '&lt;/tr&gt;';
-    root.querySelector('.arp-route').innerHTML = '&lt;table class=&quot;table table-sm tabular-nums&quot; aria-label=&quot;从左到右逐音弹奏&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;音&lt;/th&gt;' +
-      notes.map(note =&gt; '&lt;th scope=&quot;col&quot;&gt;' + note + '&lt;/th&gt;').join('') + '&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;' +
-      row('弦', steps.map(stop =&gt; stop[0])) + row('品', steps.map(stop =&gt; stop[1])) + '&lt;/tbody&gt;&lt;/table&gt;';
+    const label = low + '–' + high + ' 品';
+    return '&lt;figure&gt;&lt;figcaption&gt;' + label + '&lt;/figcaption&gt;&lt;svg class=&quot;neck text-small tabular-nums&quot; role=&quot;img&quot; aria-label=&quot;' +
+      quality.name + '，' + label + '，' + description.join('，') + '&quot; text-anchor=&quot;middle&quot; dominant-baseline=&quot;central&quot;&gt;' + parts.join('') + '&lt;/svg&gt;&lt;/figure&gt;';
   }
   function drawFullNeck(quality) {
     const count = narrowBoard.matches ? 8 : 16;
@@ -2320,7 +2261,7 @@ html&gt;body{padding:0}&lt;/style&gt;
       for (let string = 1; string &lt;= tuning.length; string++) {
         const cells = frets.map(fret =&gt; {
           const pitch = (tuning[6 - string] + fret) % 12;
-          const mark = pitch === 0 ? ' tonic' : quality.intervals.includes(pitch) ? ' chord-tone' : '';
+          const mark = quality.intervals.includes(pitch) ? ' chord-tone' : '';
           return '&lt;td data-fret=&quot;' + fret + '&quot;&gt;&lt;span class=&quot;pitch' + mark + '&quot;&gt;' + pitchNames[pitch] + '&lt;/span&gt;&lt;/td&gt;';
         });
         rows.push('&lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;' + string + ' 弦&lt;/th&gt;' + cells.join('') + '&lt;/tr&gt;');
@@ -2328,34 +2269,24 @@ html&gt;body{padding:0}&lt;/style&gt;
       boards.push('&lt;table class=&quot;full-board tabular-nums&quot; aria-label=&quot;第 ' + start + ' 到 ' + frets[count - 1] + ' 品的音名&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;品&lt;/th&gt;' + headers + '&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;' + rows.join('') + '&lt;/tbody&gt;&lt;/table&gt;');
     }
     root.querySelector('.full-map').innerHTML = boards.join('');
-    root.querySelector('.full-legend').textContent = '0 品为空弦。实心圆标出根音 C，空心圆标出 ' + quality.name + ' 的其余和弦音 ' + quality.tones.slice(1).join('、') + '。' + (quality === qualities.dim7 ? '图中的 A 与 B♭♭ 同音。' : '');
+    root.querySelector('.full-legend').textContent = '蓝色实心圆标出 ' + quality.name + ' 在全指板上的所有和弦音 ' + quality.tones.join('、') + '。' + (quality === qualities.dim7 ? '图中的 A 与 B♭♭ 同音。' : '');
   }
-  function show(key, index) {
+  function show(key) {
     if (!Object.hasOwn(qualities, key)) key = 'maj7';
+    if (key === currentKey) return;
     currentKey = key;
     const quality = qualities[key];
     controls.forEach(button =&gt; button.setAttribute('aria-pressed', String(button.dataset.key === key)));
     root.querySelector('.quality').textContent = quality.name + '　' + quality.tones.join(' · ') + (key === 'dim7' ? '（B♭♭ 与 A 同音）' : '');
-    positions.innerHTML = quality.shapes.map((shape, i) =&gt; draw(quality, shape, i)).join('');
-    selectPosition(index);
+    positions.innerHTML = quality.shapes.map((frets, i) =&gt; drawPosition(quality, frets, regions[i])).join('');
     drawFullNeck(quality);
   }
-  function save() {
-    window.openai?.setWidgetState?.({ modelContent: { chord: currentKey, position: currentPosition }, privateContent: null })?.catch(() =&gt; {});
-  }
   controls.forEach(button =&gt; button.addEventListener('click', () =&gt; {
-    show(button.dataset.key, currentPosition);
-    save();
+    show(button.dataset.key);
+    window.openai?.setWidgetState?.({ modelContent: { chord: currentKey }, privateContent: null })?.catch(() =&gt; {});
   }));
-  positions.addEventListener('click', event =&gt; {
-    const button = event.target.closest('button[data-position]');
-    if (button) {
-      selectPosition(Number(button.dataset.position));
-      save();
-    }
-  });
   function restore(state) {
-    show(state?.modelContent?.chord, state?.modelContent?.position);
+    show(state?.modelContent?.chord);
   }
   window.addEventListener('openai:set_globals', event =&gt; {
     const globals = event.detail?.globals;
