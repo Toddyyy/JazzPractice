@@ -1,16 +1,17 @@
 <!doctype html>
-<html lang="en-US">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://persistent.oaistatic.com/plugins/visualize/ https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src 'unsafe-inline' blob: data: https://persistent.oaistatic.com/plugins/visualize/ https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://persistent.oaistatic.com/plugins/visualize/ https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://persistent.oaistatic.com/plugins/visualize/ https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://persistent.oaistatic.com/plugins/visualize/ https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>seventh-chord-positions.html</title>
-<style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit}iframe{display:block;width:100%;max-width:736px;height:calc(100vh - 2rem);margin:0 auto;border:0}</style>
+<meta name="color-scheme" content="only light">
+<title>JazzPractice · 七和弦与琶音指板</title>
+<style>:root{color-scheme:only light;background:#fff;color:#202832}html,body{margin:0}body{box-sizing:border-box;padding:12px clamp(8px,1.25vw,24px);background:inherit}iframe{display:block;width:100%;height:calc(100vh - 24px);margin:0;border:0}</style>
 
 </head>
 <body>
-<iframe id="codex-visualization" sandbox="allow-scripts" scrolling="no" referrerpolicy="no-referrer" title="seventh-chord-positions.html" data-srcdoc="&lt;!doctype html&gt;
+<iframe id="codex-visualization" sandbox="allow-scripts" scrolling="auto" referrerpolicy="no-referrer" title="seventh-chord-positions.html" data-srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;en-US&quot;&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
@@ -23,7 +24,6 @@
 &lt;script type=&quot;application/json&quot; id=&quot;codex-visualization-widget-state&quot;&gt;__CODEX_VISUALIZATION_WIDGET_STATE__&lt;/script&gt;
 &lt;script&gt;(() =&gt; {
   const root = document.documentElement;
-  const mediaQuery = globalThis.matchMedia(&quot;(prefers-color-scheme: dark)&quot;);
   const apply = Reflect.apply;
   const isArray = Array.isArray;
   const hasOwn = Object.hasOwn;
@@ -249,7 +249,7 @@
     };
   }
   const syncTheme = () =&gt; {
-    const theme = mediaQuery.matches ? &quot;dark&quot; : &quot;light&quot;;
+    const theme = &quot;light&quot;;
     root.dataset.theme = theme;
     globalThis.openai = {
       ...globalThis.openai,
@@ -341,7 +341,6 @@
     { capture: true },
   );
   document.currentScript?.remove();
-  mediaQuery.addEventListener(&quot;change&quot;, syncTheme);
   globalThis.addEventListener(&quot;click&quot;, (event) =&gt; {
     if (event.defaultPrevented) {
       return;
@@ -2083,18 +2082,31 @@ html&gt;body{padding:0}&lt;/style&gt;
 
 &lt;div id=&quot;seventh-chord-positions&quot; lang=&quot;zh-CN&quot;&gt;
   &lt;style&gt;
+    :root {
+      color-scheme: only light;
+      --background: #fff;
+      --foreground: #202832;
+      --primary: #155b90;
+      --blue: var(--primary);
+      --primary-foreground: #fff;
+      --secondary: #eef2f6;
+      --secondary-foreground: #202832;
+      --muted-foreground: #455361;
+      --border: #98a5b1;
+    }
     #seventh-chord-positions { display: grid; gap: calc(var(--font-size-base) * .8); }
     #seventh-chord-positions .positions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 154px), 1fr)); gap: calc(var(--font-size-base) * .6); }
     #seventh-chord-positions figure { margin: 0; text-align: center; }
-    #seventh-chord-positions .neck { display: block; margin: 0 auto; width: 154px; height: 134px; }
+    #seventh-chord-positions .neck { display: block; margin: 0 auto; width: 100%; max-width: 232px; height: auto; }
     #seventh-chord-positions .wire { stroke: color-mix(in srgb, var(--foreground) 54%, var(--background)); }
     #seventh-chord-positions .ink { fill: var(--foreground); }
     #seventh-chord-positions .finger { fill: var(--primary); }
     #seventh-chord-positions .barre { stroke: var(--primary); stroke-width: 9; stroke-linecap: round; }
     #seventh-chord-positions .digit { fill: var(--primary-foreground); }
-    #seventh-chord-positions .practice { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--font-size-base); }
-    #seventh-chord-positions .arp-map { flex: 0 1 340px; min-width: 0; }
-    #seventh-chord-positions .arp-neck { display: block; width: 100%; height: auto; }
+    #seventh-chord-positions .practice { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; gap: clamp(16px, 3vw, 48px); }
+    #seventh-chord-positions .arp-map { min-width: 0; }
+    @media (max-width: 700px) { #seventh-chord-positions .practice { grid-template-columns: minmax(0, 1fr); } }
+    #seventh-chord-positions .arp-neck { display: block; width: 100%; height: 216px; }
     #seventh-chord-positions .arp-note { fill: var(--background); stroke: var(--foreground); }
     #seventh-chord-positions .chord-ring { fill: none; stroke: var(--foreground); }
     #seventh-chord-positions .exercise { display: grid; gap: calc(var(--font-size-base) * .5); max-width: 100%; }
@@ -2239,7 +2251,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     frets.forEach((fret, i) =&gt; {
       if (fret &gt; 0) lines.push('&lt;circle class=&quot;finger&quot; cx=&quot;' + x(fret) + '&quot; cy=&quot;' + y(i) + '&quot; r=&quot;8.8&quot;/&gt;&lt;text class=&quot;digit&quot; x=&quot;' + x(fret) + '&quot; y=&quot;' + y(i) + '&quot;&gt;' + fingers[i] + '&lt;/text&gt;');
     });
-    return '&lt;figure&gt;&lt;figcaption&gt;&lt;button class=&quot;btn&quot; type=&quot;button&quot; data-position=&quot;' + index + '&quot; aria-controls=&quot;arp-practice&quot; aria-label=&quot;查看' + label + '和弦对应的琶音&quot;&gt;' + label + '&lt;/button&gt;&lt;/figcaption&gt;&lt;svg class=&quot;neck text-small tabular-nums&quot; role=&quot;img&quot; aria-label=&quot;' + accessible +
+    return '&lt;figure&gt;&lt;figcaption&gt;&lt;button class=&quot;btn&quot; type=&quot;button&quot; data-position=&quot;' + index + '&quot; aria-controls=&quot;arp-practice&quot; aria-label=&quot;查看' + label + '和弦对应的琶音&quot;&gt;' + label + '&lt;/button&gt;&lt;/figcaption&gt;&lt;svg class=&quot;neck text-small tabular-nums&quot; viewBox=&quot;0 0 154 134&quot; role=&quot;img&quot; aria-label=&quot;' + accessible +
       '&quot; text-anchor=&quot;middle&quot; dominant-baseline=&quot;central&quot;&gt;' + lines.join('') +
       '&lt;/svg&gt;&lt;div class=&quot;text-small tabular-nums&quot;&gt;' + notation + '&lt;/div&gt;&lt;/figure&gt;';
   }
@@ -2257,30 +2269,31 @@ html&gt;body{padding:0}&lt;/style&gt;
   }
   function drawMap(quality, frets, {low, high}, stops) {
     const parts = [], description = [];
-    const px = fret =&gt; 62 + 61 * (fret - low);
+    const fretWidth = 90 / (high - low + 1);
+    const px = fret =&gt; 9 + fretWidth * (fret - low + 0.5);
     const py = i =&gt; 38 + 32 * (5 - i);
     const firstFret = Math.max(1, low);
-    const left = px(firstFret) - 30.5, right = px(high) + 30.5;
+    const left = px(firstFret) - fretWidth / 2, right = px(high) + fretWidth / 2;
     parts.push('&lt;text class=&quot;ink&quot; x=&quot;15&quot; y=&quot;12&quot;&gt;品&lt;/text&gt;');
     for (let fret = firstFret; fret &lt;= high + 1; fret++) {
-      const boundary = px(fret) - 30.5;
-      parts.push('&lt;line class=&quot;wire&quot; x1=&quot;' + boundary + '&quot; x2=&quot;' + boundary + '&quot; y1=&quot;' + py(5) + '&quot; y2=&quot;' + py(0) + '&quot; stroke-width=&quot;' + (fret === 1 ? 3 : 1) + '&quot;/&gt;');
+      const boundary = px(fret) - fretWidth / 2;
+      parts.push('&lt;line class=&quot;wire&quot; x1=&quot;' + boundary + '%&quot; x2=&quot;' + boundary + '%&quot; y1=&quot;' + py(5) + '&quot; y2=&quot;' + py(0) + '&quot; stroke-width=&quot;' + (fret === 1 ? 3 : 1) + '&quot;/&gt;');
     }
     for (let fret = low; fret &lt;= high; fret++) {
-      parts.push('&lt;text class=&quot;ink&quot; x=&quot;' + px(fret) + '&quot; y=&quot;12&quot;&gt;' + fret + '&lt;/text&gt;');
+      parts.push('&lt;text class=&quot;ink&quot; x=&quot;' + px(fret) + '%&quot; y=&quot;12&quot;&gt;' + fret + '&lt;/text&gt;');
     }
     tuning.forEach((_, i) =&gt; {
       const y = py(i), string = 6 - i;
-      parts.push('&lt;text class=&quot;ink&quot; x=&quot;15&quot; y=&quot;' + y + '&quot;&gt;' + string + '弦&lt;/text&gt;&lt;line class=&quot;wire&quot; x1=&quot;' + left + '&quot; x2=&quot;' + right + '&quot; y1=&quot;' + y + '&quot; y2=&quot;' + y + '&quot;/&gt;');
+      parts.push('&lt;text class=&quot;ink&quot; x=&quot;15&quot; y=&quot;' + y + '&quot;&gt;' + string + '弦&lt;/text&gt;&lt;line class=&quot;wire&quot; x1=&quot;' + left + '%&quot; x2=&quot;' + right + '%&quot; y1=&quot;' + y + '&quot; y2=&quot;' + y + '&quot;/&gt;');
     });
     for (const [pitch, [string, fret]] of stops) {
       const i = 6 - string, interval = pitch % 12;
       const x = px(fret), y = py(i), degree = degreeNames[interval];
-      if (frets[i] === fret) parts.push('&lt;circle class=&quot;chord-ring&quot; cx=&quot;' + x + '&quot; cy=&quot;' + y + '&quot; r=&quot;15.5&quot;/&gt;');
-      parts.push('&lt;g data-string=&quot;' + string + '&quot; data-fret=&quot;' + fret + '&quot; data-degree=&quot;' + degree + '&quot;&gt;&lt;circle class=&quot;' + (interval === 0 ? 'finger' : 'arp-note') + '&quot; cx=&quot;' + x + '&quot; cy=&quot;' + y + '&quot; r=&quot;12.5&quot;/&gt;&lt;text class=&quot;' + (interval === 0 ? 'digit' : 'ink') + '&quot; x=&quot;' + x + '&quot; y=&quot;' + y + '&quot;&gt;' + degree + '&lt;/text&gt;&lt;/g&gt;');
+      if (frets[i] === fret) parts.push('&lt;circle class=&quot;chord-ring&quot; cx=&quot;' + x + '%&quot; cy=&quot;' + y + '&quot; r=&quot;15.5&quot;/&gt;');
+      parts.push('&lt;g data-string=&quot;' + string + '&quot; data-fret=&quot;' + fret + '&quot; data-degree=&quot;' + degree + '&quot;&gt;&lt;circle class=&quot;' + (interval === 0 ? 'finger' : 'arp-note') + '&quot; cx=&quot;' + x + '%&quot; cy=&quot;' + y + '&quot; r=&quot;12.5&quot;/&gt;&lt;text class=&quot;' + (interval === 0 ? 'digit' : 'ink') + '&quot; x=&quot;' + x + '%&quot; y=&quot;' + y + '&quot;&gt;' + degree + '&lt;/text&gt;&lt;/g&gt;');
       description.push(string + '弦' + fret + '品为' + quality.tones[quality.intervals.indexOf(interval)] + (frets[i] === fret ? '（原指法）' : ''));
     }
-    return '&lt;svg class=&quot;arp-neck tabular-nums&quot; viewBox=&quot;0 0 340 216&quot; role=&quot;img&quot; aria-label=&quot;' + description.join('，') + '&quot; text-anchor=&quot;middle&quot; dominant-baseline=&quot;central&quot;&gt;' + parts.join('') + '&lt;/svg&gt;';
+    return '&lt;svg class=&quot;arp-neck tabular-nums&quot; role=&quot;img&quot; aria-label=&quot;' + description.join('，') + '&quot; text-anchor=&quot;middle&quot; dominant-baseline=&quot;central&quot;&gt;' + parts.join('') + '&lt;/svg&gt;';
   }
   function selectPosition(index) {
     currentPosition = Number.isInteger(index) &amp;&amp; regions[index] ? index : 0;
@@ -2965,7 +2978,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none !important; }
     }
   })();
 &lt;/script&gt;
-&lt;script id=&quot;codex-visualization-lucide&quot; async src=&quot;https://unpkg.com/lucide@1.17.0/dist/umd/lucide.js&quot;&gt;&lt;/script&gt;
+
 &lt;script&gt;
 (() =&gt; {
   const initialize = () =&gt; {
