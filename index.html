@@ -2102,7 +2102,9 @@ html&gt;body{padding:0}&lt;/style&gt;
     #seventh-chord-positions .wire { stroke: color-mix(in srgb, var(--foreground) 54%, var(--background)); }
     #seventh-chord-positions .ink { fill: var(--foreground); }
     #seventh-chord-positions .scale-degree { fill: var(--foreground); stroke: var(--background); stroke-width: 4px; paint-order: stroke; stroke-linejoin: round; }
-    #seventh-chord-positions .voicing circle { fill: var(--primary); }
+    #seventh-chord-positions .root-note use { fill: var(--background); stroke: var(--primary); stroke-width: 1.5; stroke-linejoin: round; }
+    #seventh-chord-positions .root-note text { fill: var(--primary); }
+    #seventh-chord-positions .voicing circle, #seventh-chord-positions .voicing use { fill: var(--primary); }
     #seventh-chord-positions .voicing text { fill: var(--primary-foreground); }
     #seventh-chord-positions .full-map { display: grid; gap: var(--font-size-base); }
     #seventh-chord-positions .full-board { width: 100%; table-layout: fixed; border-collapse: collapse; }
@@ -2116,6 +2118,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     #seventh-chord-positions .full-board td[data-fret=&quot;0&quot;] { border-inline-end: 3px solid var(--muted-foreground); background: none; }
     #seventh-chord-positions .pitch { display: inline-grid; place-items: center; width: 1.85em; height: 1.85em; box-sizing: border-box; border-radius: 50%; background: var(--background); }
     #seventh-chord-positions .pitch.chord-tone { background: var(--primary); color: var(--primary-foreground); }
+    #seventh-chord-positions .pitch.root-note { border-radius: 0; clip-path: polygon(50% 0, 100% 97%, 0 97%); padding-top: .38em; }
   &lt;/style&gt;
   &lt;div class=&quot;viz-controls&quot; role=&quot;group&quot; aria-label=&quot;和弦种类&quot;&gt;
     &lt;button type=&quot;button&quot; class=&quot;btn&quot; data-key=&quot;maj7&quot; aria-pressed=&quot;true&quot;&gt;大七 Cmaj7&lt;/button&gt;
@@ -2125,7 +2128,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     &lt;button type=&quot;button&quot; class=&quot;btn&quot; data-key=&quot;dim7&quot; aria-pressed=&quot;false&quot;&gt;减七 Cdim7&lt;/button&gt;
   &lt;/div&gt;
   &lt;div aria-live=&quot;polite&quot; class=&quot;quality&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;text-small&quot;&gt;数字表示琶音的音级，1 是根音 C。每张图中，蓝色实心圆标出一起弹响的和弦位置。上方是 1 弦，下方是 6 弦，0 品是空弦。&lt;/div&gt;
+  &lt;div class=&quot;text-small&quot;&gt;三角形里的 1 是根音 C，其余数字表示其他琶音音级。每张图中，蓝色填实的位置一起弹响。上方是 1 弦，下方是 6 弦，0 品是空弦。&lt;/div&gt;
   &lt;div class=&quot;positions&quot;&gt;&lt;/div&gt;
   &lt;hr&gt;
   &lt;h3&gt;0–15 品全指板音名&lt;/h3&gt;
@@ -2222,6 +2225,8 @@ html&gt;body{padding:0}&lt;/style&gt;
     const py = i =&gt; 38 + 26 * (5 - i);
     const firstFret = Math.max(1, low);
     const left = px(firstFret) - fretWidth / 2, right = px(high) + fretWidth / 2;
+    const rootShape = 'root-triangle-' + low;
+    parts.push('&lt;defs&gt;&lt;path id=&quot;' + rootShape + '&quot; d=&quot;M 0 -13 L 13 10.5 L -13 10.5 Z&quot;/&gt;&lt;/defs&gt;');
     parts.push('&lt;text class=&quot;ink&quot; x=&quot;4%&quot; y=&quot;12&quot;&gt;弦&lt;/text&gt;');
     for (let fret = firstFret; fret &lt;= high + 1; fret++) {
       const boundary = px(fret) - fretWidth / 2;
@@ -2239,13 +2244,16 @@ html&gt;body{padding:0}&lt;/style&gt;
       const x = px(fret), y = py(i), degree = degreeNames[interval];
       const isChord = frets[i] === fret;
       parts.push('&lt;g data-string=&quot;' + string + '&quot; data-fret=&quot;' + fret + '&quot; data-degree=&quot;' + degree + '&quot;&gt;');
-      if (isChord) {
+      if (interval === 0) {
+        const mark = isChord ? 'root-note voicing' : 'root-note';
+        parts.push('&lt;g class=&quot;' + mark + '&quot;&gt;&lt;use href=&quot;#' + rootShape + '&quot; x=&quot;' + x + '%&quot; y=&quot;' + y + '&quot;/&gt;&lt;text x=&quot;' + x + '%&quot; y=&quot;' + (y + 3) + '&quot;&gt;1&lt;/text&gt;&lt;/g&gt;');
+      } else if (isChord) {
         parts.push('&lt;g class=&quot;voicing&quot;&gt;&lt;circle cx=&quot;' + x + '%&quot; cy=&quot;' + y + '&quot; r=&quot;12.5&quot;/&gt;&lt;text x=&quot;' + x + '%&quot; y=&quot;' + y + '&quot;&gt;' + degree + '&lt;/text&gt;&lt;/g&gt;');
       } else {
         parts.push('&lt;text class=&quot;scale-degree&quot; x=&quot;' + x + '%&quot; y=&quot;' + y + '&quot;&gt;' + degree + '&lt;/text&gt;');
       }
       parts.push('&lt;/g&gt;');
-      description.push(string + '弦' + fret + '品为' + quality.tones[quality.intervals.indexOf(interval)] + (isChord ? '（和弦位置）' : ''));
+      description.push(string + '弦' + fret + '品为' + quality.tones[quality.intervals.indexOf(interval)] + (interval === 0 ? '（根音）' : '') + (isChord ? '（和弦位置）' : ''));
     }
     const label = low + '–' + high + ' 品';
     return '&lt;figure&gt;&lt;figcaption&gt;' + label + '&lt;/figcaption&gt;&lt;svg class=&quot;neck text-small tabular-nums&quot; role=&quot;img&quot; aria-label=&quot;' +
@@ -2262,14 +2270,15 @@ html&gt;body{padding:0}&lt;/style&gt;
         const cells = frets.map(fret =&gt; {
           const pitch = (tuning[6 - string] + fret) % 12;
           const mark = quality.intervals.includes(pitch) ? ' chord-tone' : '';
-          return '&lt;td data-fret=&quot;' + fret + '&quot;&gt;&lt;span class=&quot;pitch' + mark + '&quot;&gt;' + pitchNames[pitch] + '&lt;/span&gt;&lt;/td&gt;';
+          const rootClass = pitch === 0 ? ' root-note' : '';
+          return '&lt;td data-fret=&quot;' + fret + '&quot;&gt;&lt;span class=&quot;pitch' + mark + rootClass + '&quot;&gt;' + pitchNames[pitch] + '&lt;/span&gt;&lt;/td&gt;';
         });
         rows.push('&lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;' + string + ' 弦&lt;/th&gt;' + cells.join('') + '&lt;/tr&gt;');
       }
       boards.push('&lt;table class=&quot;full-board tabular-nums&quot; aria-label=&quot;第 ' + start + ' 到 ' + frets[count - 1] + ' 品的音名&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;品&lt;/th&gt;' + headers + '&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;' + rows.join('') + '&lt;/tbody&gt;&lt;/table&gt;');
     }
     root.querySelector('.full-map').innerHTML = boards.join('');
-    root.querySelector('.full-legend').textContent = '蓝色实心圆标出 ' + quality.name + ' 在全指板上的所有和弦音 ' + quality.tones.join('、') + '。' + (quality === qualities.dim7 ? '图中的 A 与 B♭♭ 同音。' : '');
+    root.querySelector('.full-legend').textContent = '三角形标出根音 C。蓝色标出 ' + quality.name + ' 的所有和弦音 ' + quality.tones.join('、') + '。' + (quality === qualities.dim7 ? '图中的 A 与 B♭♭ 同音。' : '');
   }
   function show(key) {
     if (!Object.hasOwn(qualities, key)) key = 'maj7';
