@@ -1,5 +1,5 @@
 import { keys, roots, qualities, chord, judge, presets, tuning } from './music.js';
-import { pick, strum, silence } from './audio.js';
+import { pick, strum, silence } from './audio.js?v=2';
 
 const $ = selector => document.querySelector(selector);
 const key = $('#key');
@@ -24,6 +24,9 @@ let timer = null;
 let nextBeat;
 let bpm = 80;
 let custom = [];
+let latestOnly = false;
+let latestCell;
+let gesture;
 
 function element(tag, className, text) {
   const el = document.createElement(tag);
@@ -33,7 +36,8 @@ function element(tag, className, text) {
 }
 
 function drawBoard() {
-  const marked = [...board.querySelectorAll('.hit, .miss')].map(el => el.dataset);
+  finishSlide();
+  const marked = [...board.querySelectorAll('.hit, .miss')];
   board.replaceChildren();
   for (const [first, last] of narrow.matches ? [[0, 7], [8, 15]] : [[0, 15]]) {
     const numbers = element('div', 'fret-numbers');
@@ -62,8 +66,11 @@ function drawBoard() {
         if ((i === 2 && [3, 5, 7, 9, 15].includes(fret)) ||
             (fret === 12 && (i === 1 || i === 3))) cell.classList.add('inlay');
         cell.append(element('span'));
-        if (marked.some(mark => mark.string === cell.dataset.string && mark.fret === cell.dataset.fret)) {
+        const previous = marked.find(mark => mark.dataset.string === cell.dataset.string &&
+          mark.dataset.fret === cell.dataset.fret);
+        if (previous) {
           markCell(cell, midi + fret);
+          if (previous === latestCell) latestCell = cell;
         }
         row.append(cell);
       }
@@ -89,26 +96,85 @@ function markCell(cell, midi) {
   return { label, color };
 }
 
-board.addEventListener('click', event => {
-  const cell = event.target.closest('.fret');
-  if (!cell) return;
+function playCell(cell) {
+  if (latestOnly && latestCell !== cell) removeMarks();
+  latestCell = cell;
   const midi = tuning[cell.dataset.string - 1] + Number(cell.dataset.fret);
-  if (sound) pick(midi);
   const { label, color } = markCell(cell, midi);
   result.textContent = label;
   result.className = color;
   $('#clear').disabled = false;
+  return midi;
+}
+
+board.addEventListener('pointerdown', event => {
+  const cell = event.target.closest('.fret');
+  if (!cell || gesture || event.button !== 0 || !event.isPrimary) return;
+  cell.setPointerCapture(event.pointerId);
+  cell.classList.add('held');
+  const midi = playCell(cell);
+  gesture = { id: event.pointerId, cell, note: sound ? pick(midi, true) : null };
+});
+
+board.addEventListener('pointermove', event => {
+  if (gesture?.id !== event.pointerId) return;
+  // Captured events still target the starting fret, even after crossing a wire.
+  const cell = document.elementFromPoint(event.clientX, event.clientY)?.closest('.fret');
+  if (!cell || cell === gesture.cell || !board.contains(cell)) return;
+  gesture.cell.classList.remove('held');
+  gesture.cell = cell;
+  cell.classList.add('held');
+  const midi = playCell(cell);
+  gesture.note?.slide(midi);
+});
+
+function finishSlide() {
+  if (!gesture) return;
+  gesture.cell.classList.remove('held');
+  gesture.note?.release();
+  gesture = null;
+}
+for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+  board.addEventListener(type, event => {
+    if (gesture?.id === event.pointerId) finishSlide();
+  });
+}
+window.addEventListener('blur', finishSlide);
+board.addEventListener('contextmenu', event => {
+  if (event.target.closest('.fret')) event.preventDefault();
+});
+board.addEventListener('click', event => {
+  // Keyboard and assistive clicks have no pointerdown.
+  const cell = event.target.closest('.fret');
+  if (!cell || event.detail !== 0) return;
+  const midi = playCell(cell);
+  if (sound) pick(midi);
 });
 narrow.addEventListener('change', drawBoard);
 
-function clearMarks() {
+function removeMarks(keep) {
   for (const cell of board.querySelectorAll('.hit, .miss')) {
+    if (cell === keep) continue;
     cell.classList.remove('root', 'hit', 'miss');
     cell.firstChild.textContent = '';
     cell.setAttribute('aria-label', locationName(cell));
   }
+}
+
+function setMarkMode(single) {
+  latestOnly = single;
+  $('#latest-only').setAttribute('aria-pressed', single);
+  $('#keep-all').setAttribute('aria-pressed', !single);
+  if (single) removeMarks(latestCell);
+}
+$('#latest-only').onclick = () => { setMarkMode(true); save(); };
+$('#keep-all').onclick = () => { setMarkMode(false); save(); };
+
+function clearMarks() {
+  removeMarks();
+  latestCell = null;
   $('#clear').disabled = true;
-  result.textContent = '点击琴弦，查看相对 ' + current.root + ' 的音级';
+  result.textContent = '按住琴弦左右滑动，音级以 ' + current.root + ' 为准';
   result.className = '';
 }
 $('#clear').onclick = clearMarks;
@@ -192,6 +258,7 @@ function start() {
 function stop() {
   clearTimeout(timer);
   timer = null;
+  finishSlide();
   silence();
   updatePlayer();
 }
@@ -220,7 +287,7 @@ let chosenKey = 'major:C';
 function save() {
   try {
     localStorage.setItem(storageKey, JSON.stringify({
-      key: chosenKey, preset: preset.value, bpm, length: length.value,
+      key: chosenKey, preset: preset.value, bpm, length: length.value, latestOnly,
       custom: custom.map(item => [item.root, item.suffix])
     }));
   } catch { /* The session still works when browser storage is disabled. */ }
@@ -264,6 +331,7 @@ function init() {
   if ([2, 4, 8].includes(Number(saved.length))) length.value = saved.length;
   if (Number.isInteger(saved.bpm) && saved.bpm >= 30 && saved.bpm <= 240) bpm = saved.bpm;
   tempo.value = bpm;
+  setMarkMode(saved.latestOnly === true);
   drawBoard();
   loadSequence(saved.preset || '0');
 }

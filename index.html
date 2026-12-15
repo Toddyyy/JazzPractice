@@ -6,8 +6,8 @@
   <meta name="color-scheme" content="only light">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>JazzPractice · 即兴练习</title>
-  <link rel="stylesheet" href="./practice.css">
-  <script type="module" src="./practice.js"></script>
+  <link rel="stylesheet" href="./practice.css?v=2">
+  <script type="module" src="./practice.js?v=2"></script>
 </head>
 <body>
   <header>
@@ -67,10 +67,16 @@
           <span id="beats" aria-hidden="true" hidden></span>
         </div>
         <output id="result" aria-live="polite"></output>
-        <button id="clear" class="secondary" disabled>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8.4 8.4 0 1 1 1 7"/></svg>
-          清空标记
-        </button>
+        <div class="mark-controls">
+          <div id="mark-mode" class="mode" role="group" aria-label="当前和弦的指板标记">
+            <button id="keep-all" aria-pressed="true">保留全部</button>
+            <button id="latest-only" aria-pressed="false">只留当前</button>
+          </div>
+          <button id="clear" class="secondary" aria-label="清空标记" title="清空标记" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8.4 8.4 0 1 1 1 7"/></svg>
+            <span>清空标记</span>
+          </button>
+        </div>
       </div>
       <div id="fretboard"></div>
       <div class="legend">

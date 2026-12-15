@@ -53,17 +53,41 @@ function pluck(midi, start, duration, level, backing) {
   volume.setValueAtTime(0, start);
   volume.linearRampToValueAtTime(level, start + .007);
   volume.exponentialRampToValueAtTime(level * .52, start + .1);
-  volume.exponentialRampToValueAtTime(.0001, start + duration);
+  if (duration) volume.exponentialRampToValueAtTime(.0001, start + duration);
+  else volume.setTargetAtTime(level * .28, start + .1, .28);
   source.connect(filter).connect(gain).connect(context.destination);
-  const voice = { source, gain, backing };
+  const voice = { source, filter, gain, backing };
   voices.add(voice);
   source.onended = () => voices.delete(voice);
   source.start(start);
-  source.stop(start + duration + .02);
+  if (duration) source.stop(start + duration + .02);
+  return voice;
 }
 
-export function pick(midi) {
-  if (ready()) pluck(midi, context.currentTime, 1.7, .28, false);
+export function pick(midi, held = false) {
+  if (!ready()) return;
+  const start = context.currentTime;
+  const voice = pluck(midi, start, held ? 0 : 1.7, .28, false);
+  if (!held) return;
+  return {
+    slide(nextMidi) {
+      // Retune the ringing string and its filter together, without a new attack.
+      const cents = (nextMidi - midi) * 100;
+      const now = context.currentTime;
+      voice.source.detune.setTargetAtTime(cents, now, .013);
+      voice.filter.detune.setTargetAtTime(cents, now, .013);
+    },
+    release() {
+      if (!voices.has(voice)) return;
+      // The first touch may only unlock audio on pointerup.
+      if (context.state === 'suspended' && !document.hidden) context.resume().catch(unavailable);
+      const now = context.currentTime;
+      const tail = now - start < .1 ? .2 : .08;
+      const releaseAt = Math.max(start + .1, now);
+      voice.gain.gain.setTargetAtTime(0, releaseAt, tail);
+      voice.source.stop(releaseAt + tail * 8);
+    }
+  };
 }
 
 export function strum(chord, duration = 2.9, soft = false) {

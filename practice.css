@@ -151,7 +151,8 @@ main { margin: 0 var(--side); padding: clamp(18px, 2vw, 32px) 0; }
 #result { font-size: 15px; color: var(--muted); }
 #result.hit { color: var(--green); font-weight: 600; }
 #result.miss { color: var(--red); font-weight: 600; }
-#clear { margin-left: auto; padding: 0 12px; font-size: 14px; }
+.mark-controls { margin-left: auto; display: flex; gap: 9px; font-size: 14px; }
+#clear { padding: 0 12px; font-size: 14px; }
 #clear svg { width: 16px; }
 #fretboard {
   --string-gap: clamp(44px, 5.8vh, 58px);
@@ -189,7 +190,15 @@ main { margin: 0 var(--side); padding: clamp(18px, 2vw, 32px) 0; }
   pointer-events: none;
 }
 .string:nth-child(-n+3)::after { background: #70675c; }
-.fret { position: relative; width: 100%; height: 100%; min-width: 0; -webkit-tap-highlight-color: transparent; }
+.fret {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  touch-action: pan-y pinch-zoom;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
 .fret:not([data-fret="0"])::before {
   content: "";
   position: absolute;
@@ -237,6 +246,7 @@ main { margin: 0 var(--side); padding: clamp(18px, 2vw, 32px) 0; }
   pointer-events: none;
 }
 .fret span:not(:empty) { box-shadow: 0 0 0 2px white, 0 2px 6px #49240045; }
+.fret.held span:not(:empty) { box-shadow: 0 0 0 2px white, 0 0 0 5px #155b9080; }
 .fret.hit span, .legend .hit { background: var(--green); }
 .fret.miss span, .legend .miss { background: var(--red); }
 .fret.root span, .legend .root { border-radius: 4px; }
@@ -264,6 +274,13 @@ dialog p { color: var(--muted); margin: 8px 0 16px; font-size: 14px; }
 .remove:enabled:hover { color: var(--red); }
 #add { margin-top: 12px; color: var(--blue); }
 .actions { justify-content: flex-end; margin-top: 24px; gap: 10px; }
+@media (max-width: 900px) {
+  #clear { width: 40px; padding: 0; }
+  #clear span { display: none; }
+  .mark-controls { gap: 6px; }
+  #mark-mode button { min-width: 68px; }
+  .now { flex-direction: column; align-items: flex-start; gap: 3px; }
+}
 @media (max-width: 760px) {
   :root { --side: 14px; }
   header { min-height: 58px; gap: 20px; }
@@ -303,7 +320,7 @@ dialog p { color: var(--muted); margin: 8px 0 16px; font-size: 14px; }
     margin-bottom: 9px;
   }
   #result { grid-column: 1 / -1; grid-row: 2; font-size: 14px; }
-  #clear { grid-column: 2; grid-row: 1; min-height: 40px; }
+  .mark-controls { grid-column: 2; grid-row: 1; }
   #fretboard { --string-gap: 41px; --gutter: 27px; }
   .string-label, .fret-numbers { font-size: 12px; }
   .fret-numbers:not(:first-child) { margin-top: 16px; }
@@ -322,11 +339,10 @@ dialog p { color: var(--muted); margin: 8px 0 16px; font-size: 14px; }
   .brand { font-size: 16px; }
   header { gap: 8px; }
   .sound { width: 26px; }
-  .now { gap: 7px; }
   #current { font-size: 20px; }
   #beats { gap: 3px; }
   #beats i { width: 7px; height: 7px; }
-  #clear { padding: 0 8px; }
+  #mark-mode button { min-width: 60px; font-size: 13px; }
   #play { gap: 4px; }
   #play svg { display: none; }
 }
